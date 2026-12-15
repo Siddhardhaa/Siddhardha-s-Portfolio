@@ -192,7 +192,7 @@ export default function App() {
 
   return (
     <div
-      className={`relative min-h-screen selection:bg-teal-400 selection:text-slate-950 overflow-x-hidden pb-14 transition-colors duration-300 ${
+      className={`relative min-h-screen selection:bg-teal-400 selection:text-slate-950 overflow-x-hidden pb-24 sm:pb-16 transition-colors duration-300 ${
         isDark ? 'text-slate-200' : 'text-slate-800'
       }`}
     >
@@ -203,7 +203,7 @@ export default function App() {
         }`}
       >
         <div
-          className="absolute rounded-full blur-[110px] transition-opacity duration-300 ease-out"
+          className="hidden md:block absolute rounded-full blur-[110px] transition-opacity duration-300 ease-out"
           style={{
             transform: `translate3d(${mousePos.x - 260}px, ${mousePos.y - 260}px, 0)`,
             width: '520px',
@@ -217,7 +217,7 @@ export default function App() {
         />
 
         <div
-          className="absolute rounded-full blur-[135px] transition-transform duration-500 ease-out"
+          className="hidden md:block absolute rounded-full blur-[135px] transition-transform duration-500 ease-out"
           style={{
             transform: `translate3d(${mousePos.x - 165}px, ${mousePos.y - 165}px, 0)`,
             width: '330px',
@@ -253,51 +253,68 @@ export default function App() {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <div className="relative z-10 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6">
         {/* Top Navbar */}
         <header
-          className={`flex flex-col md:flex-row items-center justify-between gap-4 py-4 px-6 rounded-2xl backdrop-blur-xl border mb-8 transition-colors duration-300 ${
+          className={`flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5 md:gap-4 py-3.5 sm:py-4 px-4 sm:px-6 rounded-2xl backdrop-blur-xl border mb-6 sm:mb-8 transition-colors duration-300 ${
             isDark
               ? 'bg-slate-900/55 border-white/[0.08]'
               : 'bg-white/85 border-slate-200/90 shadow-sm shadow-slate-200/60'
           }`}
         >
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl p-[2px] bg-gradient-to-tr from-amber-600 via-yellow-300 to-amber-500 shrink-0">
-              <div
-                className={`w-full h-full rounded-[10px] flex items-center justify-center overflow-hidden ${
-                  isDark ? 'bg-slate-950' : 'bg-white'
-                }`}
-              >
-                {!imgError ? (
-                  <img
-                    src="/profile.jpg"
-                    alt="Siddhardha Bathula"
-                    onError={() => setImgError(true)}
-                    className="w-full h-full object-cover object-top"
-                  />
-                ) : (
-                  <span className="text-xs font-extrabold text-slate-950 bg-gradient-to-tr from-amber-600 via-yellow-300 to-amber-500 w-full h-full flex items-center justify-center">
-                    SB
-                  </span>
-                )}
+          <div className="flex items-center justify-between md:justify-start gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl p-[2px] bg-gradient-to-tr from-amber-600 via-yellow-300 to-amber-500 shrink-0">
+                <div
+                  className={`w-full h-full rounded-[10px] flex items-center justify-center overflow-hidden ${
+                    isDark ? 'bg-slate-950' : 'bg-white'
+                  }`}
+                >
+                  {!imgError ? (
+                    <img
+                      src="/profile.jpg"
+                      alt="Siddhardha Bathula"
+                      onError={() => setImgError(true)}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  ) : (
+                    <span className="text-xs font-extrabold text-slate-950 bg-gradient-to-tr from-amber-600 via-yellow-300 to-amber-500 w-full h-full flex items-center justify-center">
+                      SB
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div className="min-w-0">
+                <h1 className={`font-bold text-sm sm:text-[15px] leading-snug truncate ${headingText}`}>
+                  SIDDHARDHA BATHULA
+                </h1>
+                <p
+                  className={`text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase truncate ${
+                    isDark ? 'text-teal-400' : 'text-teal-600'
+                  }`}
+                >
+                  Software Engineer &amp; Full-Stack Developer
+                </p>
               </div>
             </div>
-            <div>
-              <h1 className={`font-bold text-[15px] leading-snug ${headingText}`}>
-                SIDDHARDHA BATHULA
-              </h1>
-              <p
-                className={`text-[11px] font-semibold tracking-wider uppercase ${
-                  isDark ? 'text-teal-400' : 'text-teal-600'
-                }`}
-              >
-                Software Engineer &amp; Full-Stack Developer
-              </p>
-            </div>
+
+            {/* Mobile-only Theme Toggle in Header Top Row */}
+            <button
+              type="button"
+              onClick={() => setIsDark((prev) => !prev)}
+              className={`md:hidden shrink-0 px-3 py-1.5 rounded-xl border text-[11px] font-semibold transition-all duration-200 cursor-pointer ${
+                isDark
+                  ? 'bg-slate-800/80 hover:bg-slate-800 text-amber-300 border-white/10'
+                  : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300/80'
+              }`}
+            >
+              {isDark ? 'Day' : 'Night'}
+            </button>
           </div>
 
-          <nav className={`flex flex-wrap items-center gap-6 text-[13px] font-medium ${bodyText}`}>
+          <nav
+            className={`hidden md:flex flex-wrap items-center gap-6 text-[13px] font-medium ${bodyText}`}
+          >
             <a href="#projects" className="hover:text-teal-400 transition-colors">
               Projects
             </a>
@@ -312,9 +329,40 @@ export default function App() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5 text-xs font-medium">
+          {/* Mobile Quick Jump Links */}
+          <nav
+            aria-label="Mobile sections"
+            className={`grid grid-cols-4 gap-1.5 md:hidden text-center text-[11px] font-semibold ${bodyText}`}
+          >
+            <a
+              href="#projects"
+              className={`py-2 px-2 rounded-xl border transition-colors ${innerSurface} hover:text-teal-400`}
+            >
+              Projects
+            </a>
+            <a
+              href="#experience"
+              className={`py-2 px-2 rounded-xl border transition-colors ${innerSurface} hover:text-teal-400`}
+            >
+              Experience
+            </a>
+            <a
+              href="#skills"
+              className={`py-2 px-2 rounded-xl border transition-colors ${innerSurface} hover:text-teal-400`}
+            >
+              Skills
+            </a>
+            <a
+              href="#contact"
+              className={`py-2 px-2 rounded-xl border transition-colors ${innerSurface} hover:text-teal-400`}
+            >
+              Contact
+            </a>
+          </nav>
+
+          <div className="hidden md:flex items-center gap-2.5 text-xs font-medium">
             <span
-              className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[11px] font-medium ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[11px] font-medium ${
                 isDark
                   ? 'bg-teal-500/10 text-teal-300 border-teal-500/25'
                   : 'bg-teal-50 text-teal-700 border-teal-200'
@@ -349,14 +397,14 @@ export default function App() {
           </div>
         </header>
 
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           {/* Hero Row */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
             {/* Hero Intro Card */}
             <div
-              className={`lg:col-span-8 flex flex-col justify-between p-6 sm:p-8 rounded-3xl backdrop-blur-xl border transition-colors duration-300 ${cardSurface}`}
+              className={`lg:col-span-8 flex flex-col justify-between p-5 sm:p-8 rounded-3xl backdrop-blur-xl border transition-colors duration-300 ${cardSurface}`}
             >
-              <div className="space-y-4">
+              <div className="space-y-3.5 sm:space-y-4">
                 <div
                   className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-semibold tracking-wide uppercase ${
                     isDark
@@ -367,7 +415,7 @@ export default function App() {
                   Hello, I&apos;m Siddhardha Bathula
                 </div>
                 <h2
-                  className={`text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.15] ${headingText}`}
+                  className={`text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.16] ${headingText}`}
                 >
                   Building Impactful{' '}
                   <span
@@ -381,23 +429,23 @@ export default function App() {
                   </span>{' '}
                   &amp; Software Solutions
                 </h2>
-                <p className={`text-[14px] max-w-2xl leading-relaxed ${bodyText}`}>
+                <p className={`text-[13px] sm:text-[14px] max-w-2xl leading-relaxed ${bodyText}`}>
                   MCA graduate specializing in Computer Science with hands-on experience in Java DSA, C, SQL, MERN stack, React Native (Expo), and Windows system administration. Focused on building reliable, scalable web and mobile applications.
                 </p>
               </div>
 
-              <div className="mt-7 space-y-4">
-                <div className="flex flex-wrap items-center gap-3">
+              <div className="mt-6 sm:mt-7 space-y-4">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
                   <a
                     href="#projects"
-                    className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold px-4 py-2.5 rounded-xl text-xs transition-all duration-200"
+                    className="col-span-2 sm:col-span-auto flex items-center justify-center gap-2 bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold px-4 py-2.5 rounded-xl text-xs transition-all duration-200"
                   >
                     View Selected Projects ↓
                   </a>
                   <a
                     href="/SIDDHARDHA_BATHULA_FlowCV_Resume_2026-12-14.pdf"
                     download
-                    className={`flex items-center gap-2 font-semibold px-4 py-2.5 rounded-xl text-xs transition-all duration-200 border ${
+                    className={`col-span-2 sm:col-span-auto flex items-center justify-center gap-2 font-semibold px-4 py-2.5 rounded-xl text-xs transition-all duration-200 border ${
                       isDark
                         ? 'bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border-indigo-400/30'
                         : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border-indigo-200'
@@ -409,7 +457,7 @@ export default function App() {
                     href="https://github.com/Siddhardhaa"
                     target="_blank"
                     rel="noreferrer"
-                    className={`flex items-center gap-2 font-medium px-4 py-2.5 rounded-xl text-xs transition-all duration-200 border ${
+                    className={`flex items-center justify-center gap-2 font-medium px-4 py-2.5 rounded-xl text-xs transition-all duration-200 border ${
                       isDark
                         ? 'bg-white/[0.04] hover:bg-white/[0.08] text-white border-white/10'
                         : 'bg-slate-100 hover:bg-slate-200 text-slate-900 border-slate-200'
@@ -421,7 +469,7 @@ export default function App() {
                     href="https://www.linkedin.com/in/siddhardha-bathula-039842160/"
                     target="_blank"
                     rel="noreferrer"
-                    className={`flex items-center gap-2 font-medium px-4 py-2.5 rounded-xl text-xs transition-all duration-200 border ${
+                    className={`flex items-center justify-center gap-2 font-medium px-4 py-2.5 rounded-xl text-xs transition-all duration-200 border ${
                       isDark
                         ? 'bg-white/[0.04] hover:bg-white/[0.08] text-white border-white/10'
                         : 'bg-slate-100 hover:bg-slate-200 text-slate-900 border-slate-200'
@@ -436,7 +484,7 @@ export default function App() {
                   type="button"
                   onClick={() => setCmdIndex((prev) => (prev + 1) % terminalCommands.length)}
                   title="Click to cycle terminal command"
-                  className={`w-full text-left p-3.5 rounded-xl border font-mono text-xs flex flex-col sm:flex-row sm:items-center gap-2 transition-all cursor-pointer ${
+                  className={`w-full text-left p-3 sm:p-3.5 rounded-xl border font-mono text-[11px] sm:text-xs flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${
                     isDark
                       ? 'bg-slate-950/80 hover:bg-slate-950 border-white/10 hover:border-teal-400/35'
                       : 'bg-slate-900 hover:bg-slate-950 border-slate-800 text-slate-200'
@@ -446,7 +494,7 @@ export default function App() {
                     <span className="text-slate-500">$</span>
                     <span>{terminalCommands[cmdIndex].cmd}</span>
                   </div>
-                  <span className="text-slate-400 sm:ml-auto truncate">
+                  <span className="text-slate-400 sm:ml-auto break-words sm:truncate">
                     &quot;{terminalCommands[cmdIndex].output}&quot;
                   </span>
                 </button>
@@ -455,9 +503,9 @@ export default function App() {
 
             {/* Profile Card */}
             <div
-              className={`lg:col-span-4 p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 flex flex-col items-center justify-center text-center relative overflow-hidden ${cardSurface}`}
+              className={`lg:col-span-4 p-5 sm:p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 flex flex-col items-center justify-center text-center relative overflow-hidden ${cardSurface}`}
             >
-              <div className="relative w-32 h-32 rounded-full p-[3px] bg-gradient-to-tr from-amber-600 via-yellow-300 to-amber-500 shadow-lg shadow-amber-500/20">
+              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full p-[3px] bg-gradient-to-tr from-amber-600 via-yellow-300 to-amber-500 shadow-lg shadow-amber-500/20">
                 <div
                   className={`w-full h-full rounded-full flex items-center justify-center overflow-hidden ${
                     isDark ? 'bg-slate-950' : 'bg-white'
@@ -472,7 +520,7 @@ export default function App() {
                     />
                   ) : (
                     <span
-                      className={`text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r ${
+                      className={`text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r ${
                         isDark ? 'from-amber-300 to-yellow-200' : 'from-amber-600 to-yellow-500'
                       }`}
                     >
@@ -483,7 +531,9 @@ export default function App() {
               </div>
 
               <div className="mt-4 space-y-1">
-                <h3 className={`text-lg font-bold ${headingText}`}>Siddhardha Bathula</h3>
+                <h3 className={`text-base sm:text-lg font-bold ${headingText}`}>
+                  Siddhardha Bathula
+                </h3>
                 <p className={`text-xs font-semibold ${isDark ? 'text-teal-400' : 'text-teal-600'}`}>
                   MCA — Computer Science
                 </p>
@@ -495,23 +545,23 @@ export default function App() {
           </div>
 
           {/* Lower Bento Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
             {/* Projects Column */}
             <div
               id="projects"
-              className={`lg:col-span-7 p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 space-y-6 ${cardSurface}`}
+              className={`lg:col-span-7 p-5 sm:p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 space-y-5 sm:space-y-6 ${cardSurface}`}
             >
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4">
                 <div>
-                  <h3 className={`text-base font-bold uppercase tracking-wide ${headingText}`}>
+                  <h3 className={`text-sm sm:text-base font-bold uppercase tracking-wide ${headingText}`}>
                     Featured Projects
                   </h3>
                   <p className={`text-xs mt-0.5 ${bodyText}`}>
-                    Click any project to open details &amp; screenshots
+                    Tap any project to open details &amp; live links
                   </p>
                 </div>
                 <div
-                  className={`flex flex-wrap gap-1 p-1 rounded-xl border ${
+                  className={`w-full sm:w-auto grid grid-cols-4 sm:flex sm:flex-wrap gap-1 p-1 rounded-xl border ${
                     isDark
                       ? 'bg-slate-950/75 border-white/10'
                       : 'bg-slate-100 border-slate-200'
@@ -521,7 +571,7 @@ export default function App() {
                     <button
                       key={cat}
                       onClick={() => setActiveTab(cat)}
-                      className={`px-3 py-1 rounded-lg text-xs font-medium transition-all duration-200 cursor-pointer ${
+                      className={`px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-medium transition-all duration-200 cursor-pointer text-center ${
                         activeTab === cat
                           ? 'bg-teal-500 text-slate-950 font-semibold'
                           : isDark
@@ -548,23 +598,23 @@ export default function App() {
                         openProjectSubscreen(project);
                       }
                     }}
-                    className={`p-5 rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 space-y-2.5 group cursor-pointer ${
+                    className={`p-4 sm:p-5 rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 space-y-2.5 group cursor-pointer ${
                       isDark
                         ? 'bg-slate-950/55 border-white/[0.06] hover:border-teal-400/35'
                         : 'bg-slate-50/90 border-slate-200/80 hover:border-teal-500/50'
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
+                      <div className="min-w-0">
                         <span
-                          className={`text-[10px] font-semibold tracking-wider uppercase ${
+                          className={`text-[10px] font-semibold tracking-wider uppercase block ${
                             isDark ? 'text-teal-400' : 'text-teal-600'
                           }`}
                         >
                           {project.number} / {project.type}
                         </span>
                         <h4
-                          className={`text-[15px] font-bold transition-colors mt-0.5 ${
+                          className={`text-sm sm:text-[15px] font-bold transition-colors mt-0.5 ${
                             isDark
                               ? 'text-white group-hover:text-teal-300'
                               : 'text-slate-900 group-hover:text-teal-700'
@@ -588,7 +638,7 @@ export default function App() {
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className={`inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg border transition-colors ${
+                          className={`inline-flex items-center gap-1 text-[11px] sm:text-xs px-2.5 py-1 rounded-lg border transition-colors ${
                             isDark
                               ? 'text-slate-400 hover:text-teal-300 bg-white/[0.04] border-white/10'
                               : 'text-slate-600 hover:text-teal-700 bg-white border-slate-200'
@@ -598,12 +648,12 @@ export default function App() {
                         </a>
                       </div>
                     </div>
-                    <p className={`text-[13px] leading-relaxed ${bodyText}`}>{project.desc}</p>
+                    <p className={`text-xs sm:text-[13px] leading-relaxed ${bodyText}`}>{project.desc}</p>
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className={`px-2.5 py-0.5 rounded-md text-[11px] font-medium border ${
+                          className={`px-2 py-0.5 sm:px-2.5 rounded-md text-[10px] sm:text-[11px] font-medium border ${
                             isDark
                               ? 'bg-white/[0.04] text-slate-300 border-white/[0.06]'
                               : 'bg-white text-slate-700 border-slate-200/80'
@@ -619,11 +669,11 @@ export default function App() {
             </div>
 
             {/* Right Column: Experience, Education, Skills & Contact */}
-            <div className="lg:col-span-5 space-y-6">
+            <div className="lg:col-span-5 space-y-5 sm:space-y-6">
               {/* Experience & Education Card */}
               <div
                 id="experience"
-                className={`p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 space-y-5 ${cardSurface}`}
+                className={`p-5 sm:p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 space-y-5 ${cardSurface}`}
               >
                 {/* Professional Experience */}
                 <div className="space-y-2.5">
@@ -636,10 +686,10 @@ export default function App() {
                   </div>
 
                   <div className="space-y-3">
-                    <div className={`p-4 rounded-2xl border space-y-2 ${innerSurface}`}>
-                      <div className="flex items-start justify-between gap-3">
+                    <div className={`p-3.5 sm:p-4 rounded-2xl border space-y-2 ${innerSurface}`}>
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 sm:gap-3">
                         <div className="min-w-0">
-                          <h4 className={`text-sm font-bold leading-snug ${headingText}`}>
+                          <h4 className={`text-xs sm:text-sm font-bold leading-snug ${headingText}`}>
                             Full-Stack &amp; Mobile Developer (Freelance)
                           </h4>
                           <p className="text-[11px] text-slate-500 mt-0.5">
@@ -647,7 +697,7 @@ export default function App() {
                           </p>
                         </div>
                         <span
-                          className={`text-[11px] font-medium px-2 py-0.5 rounded-md border shrink-0 whitespace-nowrap ${
+                          className={`text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded-md border self-start shrink-0 whitespace-nowrap ${
                             isDark
                               ? 'text-teal-300 bg-teal-500/10 border-teal-500/20'
                               : 'text-teal-700 bg-teal-50 border-teal-200'
@@ -663,16 +713,16 @@ export default function App() {
                       </ul>
                     </div>
 
-                    <div className={`p-4 rounded-2xl border space-y-2 ${innerSurface}`}>
-                      <div className="flex items-start justify-between gap-3">
+                    <div className={`p-3.5 sm:p-4 rounded-2xl border space-y-2 ${innerSurface}`}>
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 sm:gap-3">
                         <div className="min-w-0">
-                          <h4 className={`text-sm font-bold leading-snug ${headingText}`}>
+                          <h4 className={`text-xs sm:text-sm font-bold leading-snug ${headingText}`}>
                             System Administrator — Sinzer Solutions
                           </h4>
                           <p className="text-[11px] text-slate-500 mt-0.5">Vijayawada</p>
                         </div>
                         <span
-                          className={`text-[11px] font-medium px-2 py-0.5 rounded-md border shrink-0 whitespace-nowrap ${
+                          className={`text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded-md border self-start shrink-0 whitespace-nowrap ${
                             isDark
                               ? 'text-teal-300 bg-teal-500/10 border-teal-500/20'
                               : 'text-teal-700 bg-teal-50 border-teal-200'
@@ -699,8 +749,8 @@ export default function App() {
                   >
                     Education &amp; Certification
                   </div>
-                  <div className={`p-4 rounded-2xl border space-y-3 text-xs ${innerSurface}`}>
-                    <div className="flex items-start justify-between gap-3">
+                  <div className={`p-3.5 sm:p-4 rounded-2xl border space-y-3 text-xs ${innerSurface}`}>
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-1 sm:gap-3">
                       <div className="min-w-0">
                         <p className={`font-semibold leading-snug ${headingText}`}>
                           Master of Computer Applications (MCA)
@@ -709,26 +759,26 @@ export default function App() {
                           DBMS, Operating Systems, Computer Networks
                         </p>
                       </div>
-                      <span className={`${bodyText} shrink-0 whitespace-nowrap`}>
+                      <span className={`${bodyText} text-[11px] shrink-0 whitespace-nowrap`}>
                         10/2022 – 06/2024
                       </span>
                     </div>
 
                     <div
-                      className={`border-t pt-2.5 flex items-center justify-between gap-3 ${
+                      className={`border-t pt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-3 ${
                         isDark ? 'border-white/[0.06]' : 'border-slate-200/80'
                       }`}
                     >
                       <p className={`font-semibold leading-snug ${headingText}`}>
                         Bachelor of Computer Science
                       </p>
-                      <span className={`${bodyText} shrink-0 whitespace-nowrap`}>
+                      <span className={`${bodyText} text-[11px] shrink-0 whitespace-nowrap`}>
                         06/2019 – 05/2022
                       </span>
                     </div>
 
                     <div
-                      className={`border-t pt-2.5 flex items-center justify-between gap-3 ${
+                      className={`border-t pt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-3 ${
                         isDark
                           ? 'border-white/[0.06] text-teal-300'
                           : 'border-slate-200/80 text-teal-700'
@@ -748,7 +798,7 @@ export default function App() {
               {/* Skills & Toolkit Card */}
               <div
                 id="skills"
-                className={`p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 space-y-4 ${cardSurface}`}
+                className={`p-5 sm:p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 space-y-4 ${cardSurface}`}
               >
                 <h3 className={`text-xs font-bold uppercase tracking-wider ${headingText}`}>
                   Skills &amp; Toolkit
@@ -763,7 +813,7 @@ export default function App() {
                         {group.items.map((item) => (
                           <span
                             key={item}
-                            className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+                            className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium border transition-colors ${
                               isDark
                                 ? 'bg-slate-950/60 text-slate-200 border-white/[0.06] hover:border-teal-400/35'
                                 : 'bg-slate-50 text-slate-800 border-slate-200/80 hover:border-teal-500/50'
@@ -781,7 +831,7 @@ export default function App() {
               {/* Contact Card */}
               <div
                 id="contact"
-                className={`p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 space-y-4 ${cardSurface}`}
+                className={`p-5 sm:p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 space-y-4 ${cardSurface}`}
               >
                 <div>
                   <h3 className={`text-xs font-bold uppercase tracking-wider ${headingText}`}>
@@ -857,7 +907,7 @@ export default function App() {
 
         {/* Footer */}
         <footer
-          className={`mt-10 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 ${
+          className={`mt-8 sm:mt-10 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-slate-500 ${
             isDark ? 'border-white/[0.06]' : 'border-slate-200'
           }`}
         >
@@ -870,34 +920,34 @@ export default function App() {
       {selectedProject && (
         <div
           onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-2xl rounded-3xl border p-6 sm:p-7 space-y-6 my-auto transition-colors ${
+            className={`w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border p-5 sm:p-7 space-y-5 sm:space-y-6 my-auto transition-colors ${
               isDark
                 ? 'bg-slate-900/95 border-white/15 text-slate-200 shadow-2xl shadow-black/50'
                 : 'bg-white border-slate-200 text-slate-800 shadow-2xl shadow-slate-400/30'
             }`}
           >
             {/* Subscreen Header */}
-            <div className="flex items-start justify-between gap-4">
-              <div>
+            <div className="flex items-start justify-between gap-3 sm:gap-4">
+              <div className="min-w-0">
                 <span
-                  className={`text-[11px] font-bold uppercase tracking-wider ${
+                  className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-wider block ${
                     isDark ? 'text-teal-400' : 'text-teal-600'
                   }`}
                 >
                   {selectedProject.number} / {selectedProject.type}
                 </span>
-                <h3 className={`text-xl font-extrabold mt-0.5 ${headingText}`}>
+                <h3 className={`text-lg sm:text-xl font-extrabold mt-0.5 ${headingText}`}>
                   {selectedProject.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
-                className={`px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                className={`px-3 py-1.5 rounded-xl border text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
                   isDark
                     ? 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/10'
                     : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-200'
@@ -909,11 +959,11 @@ export default function App() {
 
             {/* Project Summary & Key Highlights */}
             <div className="space-y-3.5">
-              <p className={`text-[13px] leading-relaxed ${bodyText}`}>
+              <p className={`text-xs sm:text-[13px] leading-relaxed ${bodyText}`}>
                 {selectedProject.desc}
               </p>
 
-              <div className={`p-4 rounded-2xl border space-y-2 ${innerSurface}`}>
+              <div className={`p-3.5 sm:p-4 rounded-2xl border space-y-2 ${innerSurface}`}>
                 <p
                   className={`text-[11px] font-bold uppercase tracking-wider ${
                     isDark ? 'text-teal-300' : 'text-teal-700'
@@ -932,7 +982,7 @@ export default function App() {
                 {selectedProject.tags.map((tag) => (
                   <span
                     key={tag}
-                    className={`px-2.5 py-0.5 rounded-md text-[11px] font-medium border ${
+                    className={`px-2.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-medium border ${
                       isDark
                         ? 'bg-white/[0.04] text-slate-300 border-white/10'
                         : 'bg-slate-100 text-slate-700 border-slate-200'
@@ -945,13 +995,13 @@ export default function App() {
             </div>
 
             {/* Live Link & GitHub Actions */}
-            <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3 pt-2">
               {selectedProject.liveUrl && (
                 <a
                   href={selectedProject.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold px-4 py-2.5 rounded-xl text-xs transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold px-4 py-2.5 rounded-xl text-xs transition-colors"
                 >
                   {selectedProject.liveLabel || 'Open Live Link ↗'}
                 </a>
@@ -960,7 +1010,7 @@ export default function App() {
                 href={selectedProject.link}
                 target="_blank"
                 rel="noreferrer"
-                className={`inline-flex items-center gap-1.5 font-semibold px-4 py-2.5 rounded-xl text-xs border transition-colors ${
+                className={`inline-flex items-center justify-center gap-1.5 font-semibold px-4 py-2.5 rounded-xl text-xs border transition-colors ${
                   isDark
                     ? 'bg-white/5 hover:bg-white/10 text-white border-white/15'
                     : 'bg-slate-100 hover:bg-slate-200 text-slate-900 border-slate-200'
@@ -980,7 +1030,7 @@ export default function App() {
         rel="noreferrer"
         aria-label="Chat on WhatsApp (+91 9666518444)"
         title="Chat on WhatsApp (+91 9666518444)"
-        className="fixed bottom-6 right-6 z-50 group flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-semibold px-4 py-3.5 rounded-full shadow-lg shadow-emerald-500/30 hover:scale-105 active:scale-95 transition-all duration-200"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 group flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-semibold p-3.5 sm:px-4 sm:py-3.5 rounded-full shadow-lg shadow-emerald-500/30 hover:scale-105 active:scale-95 transition-all duration-200"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
