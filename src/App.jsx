@@ -54,7 +54,7 @@ export default function App() {
     },
     {
       cmd: 'whoami --status',
-      output: 'MCA Graduate (8.67 CGPA) • Open to Full-Time Software Engineering Roles',
+      output: 'MCA Graduate • Open to Full-Time Software Engineering & Freelance Roles',
     },
   ];
   const [cmdIndex, setCmdIndex] = useState(0);
@@ -64,16 +64,16 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeShotIndex, setActiveShotIndex] = useState(0);
-  const [brokenShots, setBrokenShots] = useState({});
+  const [brokenShots] = useState({});
 
-const projects = [
+  const projects = [
     {
       id: 1,
       number: '01',
       title: 'ATTENDLY — Employee Management System',
       category: 'Mobile',
       type: 'Featured System • 09/2026 – 11/2026',
-      tags: ['React Native (Expo)', 'Node.js', 'Express', 'MongoDB atlas', 'AWS', 'Cloudflare R2',],
+      tags: ['React Native (Expo)', 'Node.js', 'Express', 'MongoDB Atlas', 'AWS S3', 'Cloudflare R2'],
       desc: 'Full-stack web and React Native (Expo) mobile application automating daily check-ins, leave approvals, and admin tracking for 500+ employees. Engineered modular REST APIs with role-based auth, integrated Amazon S3 presigned URLs (ap-south-1) to offload document uploads, and configured Google Play Store .aab release readiness.',
       highlights: [
         'Daily employee check-in/check-out & leave approval workflows for 500+ staff',
@@ -119,7 +119,6 @@ const projects = [
       liveLabel: 'Live Deployment ↗',
       link: 'https://github.com/Siddhardhaa',
     },
-  
   ];
 
   const filteredProjects =
@@ -164,9 +163,6 @@ const projects = [
   ];
 
   // 7. Contact & Copy State
-  const [formEmail, setFormEmail] = useState('');
-  const [formMsg, setFormMsg] = useState('');
-  const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
@@ -175,26 +171,6 @@ const projects = [
     }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formEmail.trim() || !formMsg.trim()) return;
-
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formEmail}`);
-    const body = encodeURIComponent(`From: ${formEmail}\n\n${formMsg}`);
-    window.open(
-      `mailto:iamsiddhardha1@gmail.com?subject=${subject}&body=${body}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
-
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormEmail('');
-      setFormMsg('');
-    }, 4000);
   };
 
   const cardSurface = isDark
@@ -213,7 +189,7 @@ const projects = [
   const activeShot = currentShots[activeShotIndex] || currentShots[0];
   const activeShotKey = activeShot ? `${selectedProject.id}-${activeShotIndex}` : '';
   const isActiveShotBroken = Boolean(brokenShots[activeShotKey]);
-  
+
   return (
     <div
       className={`relative min-h-screen selection:bg-teal-400 selection:text-slate-950 overflow-x-hidden pb-14 transition-colors duration-300 ${
@@ -287,7 +263,7 @@ const projects = [
           }`}
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl p-[2px] bg-gradient-to-tr from-teal-400 via-cyan-400 to-indigo-500 shrink-0">
+            <div className="w-10 h-10 rounded-xl p-[2px] bg-gradient-to-tr from-amber-600 via-yellow-300 to-amber-500 shrink-0">
               <div
                 className={`w-full h-full rounded-[10px] flex items-center justify-center overflow-hidden ${
                   isDark ? 'bg-slate-950' : 'bg-white'
@@ -301,7 +277,7 @@ const projects = [
                     className="w-full h-full object-cover object-top"
                   />
                 ) : (
-                  <span className="text-xs font-extrabold text-slate-950 bg-gradient-to-tr from-teal-400 via-cyan-400 to-indigo-500 w-full h-full flex items-center justify-center">
+                  <span className="text-xs font-extrabold text-slate-950 bg-gradient-to-tr from-amber-600 via-yellow-300 to-amber-500 w-full h-full flex items-center justify-center">
                     SB
                   </span>
                 )}
@@ -479,9 +455,9 @@ const projects = [
 
             {/* Profile Card */}
             <div
-              className={`lg:col-span-4 p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 flex flex-col items-center justify-between text-center relative overflow-hidden ${cardSurface}`}
+              className={`lg:col-span-4 p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 flex flex-col items-center justify-center text-center relative overflow-hidden ${cardSurface}`}
             >
-              <div className="relative mt-2 w-32 h-32 rounded-full p-[3px] bg-gradient-to-tr from-teal-400 via-cyan-400 to-indigo-500 shadow-md">
+              <div className="relative w-32 h-32 rounded-full p-[3px] bg-gradient-to-tr from-amber-600 via-yellow-300 to-amber-500 shadow-lg shadow-amber-500/20">
                 <div
                   className={`w-full h-full rounded-full flex items-center justify-center overflow-hidden ${
                     isDark ? 'bg-slate-950' : 'bg-white'
@@ -497,7 +473,7 @@ const projects = [
                   ) : (
                     <span
                       className={`text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r ${
-                        isDark ? 'from-teal-300 to-indigo-400' : 'from-teal-600 to-indigo-600'
+                        isDark ? 'from-amber-300 to-yellow-200' : 'from-amber-600 to-yellow-500'
                       }`}
                     >
                       SB
@@ -514,25 +490,6 @@ const projects = [
                 <p className={`text-[11px] ${bodyText}`}>
                   Mangalagiri, Guntur Dst / Vijayawada, India
                 </p>
-              </div>
-
-              <div className="w-full mt-5 space-y-2 text-left">
-                <div className={`border p-2.5 rounded-xl flex items-center justify-between text-xs ${innerSurface}`}>
-                  <span className={bodyText}>MCA (KBN College)</span>
-                  <span className={`font-semibold ${isDark ? 'text-teal-300' : 'text-teal-700'}`}>
-                    CGPA: 8.67
-                  </span>
-                </div>
-                <div className={`border p-2.5 rounded-xl flex items-center justify-between text-xs ${innerSurface}`}>
-                  <span className={bodyText}>B.Sc. CS (Nalanda Degree)</span>
-                  <span className={`font-semibold ${isDark ? 'text-indigo-300' : 'text-indigo-700'}`}>
-                    CGPA: 7.8
-                  </span>
-                </div>
-                <div className={`border p-2.5 rounded-xl flex items-center justify-between text-xs ${innerSurface}`}>
-                  <span className={bodyText}>Languages</span>
-                  <span className={`font-medium ${subtleText}`}>English, Telugu, Hindi</span>
-                </div>
               </div>
             </div>
           </div>
@@ -624,7 +581,7 @@ const projects = [
                               : 'text-teal-700 bg-teal-50 border-teal-200'
                           }`}
                         >
-                          Screenshots →
+                          Details →
                         </span>
                         <a
                           href={project.link}
@@ -668,6 +625,7 @@ const projects = [
                 id="experience"
                 className={`p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 space-y-5 ${cardSurface}`}
               >
+                {/* Professional Experience */}
                 <div className="space-y-2.5">
                   <div
                     className={`text-[11px] font-bold uppercase tracking-wider ${
@@ -676,30 +634,63 @@ const projects = [
                   >
                     Professional Experience
                   </div>
-                  <div className={`p-4 rounded-2xl border space-y-2 ${innerSurface}`}>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className={`text-sm font-bold ${headingText}`}>
-                        System Administrator — Sinzer Solutions
-                      </h4>
-                      <span
-                        className={`text-[11px] font-medium px-2 py-0.5 rounded-md border ${
-                          isDark
-                            ? 'text-teal-300 bg-teal-500/10 border-teal-500/20'
-                            : 'text-teal-700 bg-teal-50 border-teal-200'
-                        }`}
-                      >
-                        01/2025 – 12/2025
-                      </span>
+
+                  <div className="space-y-3">
+                    <div className={`p-4 rounded-2xl border space-y-2 ${innerSurface}`}>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <h4 className={`text-sm font-bold leading-snug ${headingText}`}>
+                            Full-Stack &amp; Mobile Developer (Freelance)
+                          </h4>
+                          <p className="text-[11px] text-slate-500 mt-0.5">
+                            Independent / Client Projects • Vijayawada
+                          </p>
+                        </div>
+                        <span
+                          className={`text-[11px] font-medium px-2 py-0.5 rounded-md border shrink-0 whitespace-nowrap ${
+                            isDark
+                              ? 'text-teal-300 bg-teal-500/10 border-teal-500/20'
+                              : 'text-teal-700 bg-teal-50 border-teal-200'
+                          }`}
+                        >
+                          01/2026 – Present
+                        </span>
+                      </div>
+                      <ul className={`text-xs space-y-1 list-disc list-inside leading-relaxed ${bodyText}`}>
+                        <li>Built React, React Native (Expo), Node.js, and MongoDB applications</li>
+                        <li>Implemented REST APIs, role-based access, and S3 presigned uploads</li>
+                        <li>Deployed web and mobile builds across Vercel, Render, and Play Store</li>
+                      </ul>
                     </div>
-                    <p className="text-[11px] text-slate-500">Vijayawada</p>
-                    <ul className={`text-xs space-y-1 list-disc list-inside leading-relaxed ${bodyText}`}>
-                      <li>Operating System installation &amp; configuration</li>
-                      <li>Hardware, software &amp; network connectivity troubleshooting</li>
-                      <li>System maintenance, monitoring, driver setup &amp; root-cause analysis</li>
-                    </ul>
+
+                    <div className={`p-4 rounded-2xl border space-y-2 ${innerSurface}`}>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <h4 className={`text-sm font-bold leading-snug ${headingText}`}>
+                            System Administrator — Sinzer Solutions
+                          </h4>
+                          <p className="text-[11px] text-slate-500 mt-0.5">Vijayawada</p>
+                        </div>
+                        <span
+                          className={`text-[11px] font-medium px-2 py-0.5 rounded-md border shrink-0 whitespace-nowrap ${
+                            isDark
+                              ? 'text-teal-300 bg-teal-500/10 border-teal-500/20'
+                              : 'text-teal-700 bg-teal-50 border-teal-200'
+                          }`}
+                        >
+                          01/2025 – 12/2025
+                        </span>
+                      </div>
+                      <ul className={`text-xs space-y-1 list-disc list-inside leading-relaxed ${bodyText}`}>
+                        <li>Operating System installation &amp; configuration</li>
+                        <li>Hardware, software &amp; network connectivity troubleshooting</li>
+                        <li>System maintenance, monitoring, driver setup &amp; root-cause analysis</li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
 
+                {/* Education & Certification */}
                 <div className="space-y-2.5">
                   <div
                     className={`text-[11px] font-bold uppercase tracking-wider ${
@@ -709,56 +700,46 @@ const projects = [
                     Education &amp; Certification
                   </div>
                   <div className={`p-4 rounded-2xl border space-y-3 text-xs ${innerSurface}`}>
-                    <div>
-                      <div className="flex justify-between gap-2">
-                        <p className={`font-semibold ${headingText}`}>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className={`font-semibold leading-snug ${headingText}`}>
                           Master of Computer Applications (MCA)
                         </p>
-                        <span className={`${bodyText} shrink-0`}>10/2022 – 06/2024</span>
+                        <p className="text-[11px] text-slate-500 mt-0.5">
+                          DBMS, Operating Systems, Computer Networks
+                        </p>
                       </div>
-                      <p className={`${bodyText} mt-0.5`}>
-                        KBN College, Vijayawada • CGPA:{' '}
-                        <span className={`font-semibold ${isDark ? 'text-teal-300' : 'text-teal-700'}`}>
-                          8.67
-                        </span>
-                      </p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
-                        DBMS, Operating Systems, Computer Networks
-                      </p>
+                      <span className={`${bodyText} shrink-0 whitespace-nowrap`}>
+                        10/2022 – 06/2024
+                      </span>
                     </div>
 
                     <div
-                      className={`border-t pt-2.5 ${
+                      className={`border-t pt-2.5 flex items-center justify-between gap-3 ${
                         isDark ? 'border-white/[0.06]' : 'border-slate-200/80'
                       }`}
                     >
-                      <div className="flex justify-between gap-2">
-                        <p className={`font-semibold ${headingText}`}>
-                          Bachelor of Computer Science
-                        </p>
-                        <span className={`${bodyText} shrink-0`}>06/2019 – 05/2022</span>
-                      </div>
-                      <p className={`${bodyText} mt-0.5`}>
-                        Nalanda Degree College, Vijayawada • CGPA:{' '}
-                        <span
-                          className={`font-semibold ${
-                            isDark ? 'text-indigo-300' : 'text-indigo-700'
-                          }`}
-                        >
-                          7.8
-                        </span>
+                      <p className={`font-semibold leading-snug ${headingText}`}>
+                        Bachelor of Computer Science
                       </p>
+                      <span className={`${bodyText} shrink-0 whitespace-nowrap`}>
+                        06/2019 – 05/2022
+                      </span>
                     </div>
 
                     <div
-                      className={`border-t pt-2.5 flex items-center justify-between gap-2 ${
+                      className={`border-t pt-2.5 flex items-center justify-between gap-3 ${
                         isDark
                           ? 'border-white/[0.06] text-teal-300'
                           : 'border-slate-200/80 text-teal-700'
                       }`}
                     >
-                      <span className="font-medium">Certificate: Programming in JAVA</span>
-                      <span className={`text-[11px] ${bodyText}`}>09/2026 – 11/2026</span>
+                      <span className="font-medium leading-snug">
+                        Certificate: Programming in JAVA
+                      </span>
+                      <span className={`text-[11px] shrink-0 whitespace-nowrap ${bodyText}`}>
+                        09/2026 – 11/2026
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -797,7 +778,7 @@ const projects = [
                 </div>
               </div>
 
-{/* Contact Card */}
+              {/* Contact Card */}
               <div
                 id="contact"
                 className={`p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 space-y-4 ${cardSurface}`}
@@ -885,7 +866,7 @@ const projects = [
         </footer>
       </div>
 
-{/* Project Subscreen Modal (Details + Live Link + GitHub) */}
+      {/* Project Subscreen Modal (Details + Live Link + GitHub) */}
       {selectedProject && (
         <div
           onClick={() => setSelectedProject(null)}
