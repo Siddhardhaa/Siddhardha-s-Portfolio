@@ -213,7 +213,7 @@ const projects = [
   const activeShot = currentShots[activeShotIndex] || currentShots[0];
   const activeShotKey = activeShot ? `${selectedProject.id}-${activeShotIndex}` : '';
   const isActiveShotBroken = Boolean(brokenShots[activeShotKey]);
-
+  
   return (
     <div
       className={`relative min-h-screen selection:bg-teal-400 selection:text-slate-950 overflow-x-hidden pb-14 transition-colors duration-300 ${
@@ -442,7 +442,7 @@ const projects = [
                     GitHub ↗
                   </a>
                   <a
-                    href="https://linkedin.com/in/siddhardha-b-039842160"
+                    href="https://www.linkedin.com/in/siddhardha-bathula-039842160/"
                     target="_blank"
                     rel="noreferrer"
                     className={`flex items-center gap-2 font-medium px-4 py-2.5 rounded-xl text-xs transition-all duration-200 border ${
@@ -797,20 +797,30 @@ const projects = [
                 </div>
               </div>
 
-              {/* Contact Card */}
+{/* Contact Card */}
               <div
                 id="contact"
                 className={`p-6 rounded-3xl backdrop-blur-xl border transition-colors duration-300 space-y-4 ${cardSurface}`}
               >
-                <h3 className={`text-xs font-bold uppercase tracking-wider ${headingText}`}>
-                  Let&apos;s Collaborate
-                </h3>
+                <div>
+                  <h3 className={`text-xs font-bold uppercase tracking-wider ${headingText}`}>
+                    Let&apos;s Collaborate
+                  </h3>
+                  <p className={`text-xs mt-1 ${bodyText}`}>
+                    Reach out directly via email, phone, or WhatsApp for roles and project inquiries.
+                  </p>
+                </div>
 
                 <div className={`space-y-2 text-xs ${subtleText}`}>
                   <div
                     className={`flex items-center justify-between gap-2 p-2.5 rounded-xl border ${innerSurface}`}
                   >
-                    <span className="truncate">iamsiddhardha1@gmail.com</span>
+                    <a
+                      href="mailto:iamsiddhardha1@gmail.com?subject=Portfolio%20Inquiry"
+                      className="truncate hover:text-teal-400 transition-colors"
+                    >
+                      iamsiddhardha1@gmail.com
+                    </a>
                     <button
                       type="button"
                       onClick={handleCopyEmail}
@@ -824,55 +834,41 @@ const projects = [
                     </button>
                   </div>
 
-                  <div className={`p-2.5 rounded-xl border ${innerSurface}`}>
+                  <a
+                    href="tel:+919666518444"
+                    className={`flex items-center justify-between gap-2 p-2.5 rounded-xl border transition-colors hover:border-teal-400/40 ${innerSurface}`}
+                  >
                     <span>+91 9666518444</span>
-                  </div>
+                    <span
+                      className={`text-[11px] font-semibold ${
+                        isDark ? 'text-teal-300' : 'text-teal-700'
+                      }`}
+                    >
+                      Call ↗
+                    </span>
+                  </a>
                 </div>
 
-                {submitted ? (
-                  <div
-                    className={`p-3.5 rounded-xl border text-xs ${
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  <a
+                    href="mailto:iamsiddhardha1@gmail.com?subject=Portfolio%20Inquiry"
+                    className="flex items-center justify-center gap-1.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold py-2.5 px-3 rounded-xl text-xs transition-all"
+                  >
+                    Send Email ↗
+                  </a>
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=iamsiddhardha1@gmail.com&su=Portfolio%20Inquiry"
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`flex items-center justify-center gap-1.5 font-semibold py-2.5 px-3 rounded-xl text-xs border transition-all ${
                       isDark
-                        ? 'bg-teal-500/10 border-teal-500/20 text-teal-300'
-                        : 'bg-teal-50 border-teal-200 text-teal-800'
+                        ? 'bg-white/[0.04] hover:bg-white/[0.08] text-white border-white/10'
+                        : 'bg-slate-100 hover:bg-slate-200 text-slate-900 border-slate-200'
                     }`}
                   >
-                    Email draft opened! You can send directly or copy the email address above.
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-3">
-                    <input
-                      type="email"
-                      required
-                      value={formEmail}
-                      onChange={(e) => setFormEmail(e.target.value)}
-                      placeholder="Your email address..."
-                      className={`w-full px-3.5 py-2.5 rounded-xl border text-xs focus:outline-none focus:border-teal-400 ${
-                        isDark
-                          ? 'bg-slate-950/60 border-white/10 text-white placeholder:text-slate-500'
-                          : 'bg-white border-slate-200 text-slate-900 placeholder:text-slate-400'
-                      }`}
-                    />
-                    <textarea
-                      required
-                      rows={3}
-                      value={formMsg}
-                      onChange={(e) => setFormMsg(e.target.value)}
-                      placeholder="Write a message about a role or project..."
-                      className={`w-full px-3.5 py-2.5 rounded-xl border text-xs focus:outline-none focus:border-teal-400 ${
-                        isDark
-                          ? 'bg-slate-950/60 border-white/10 text-white placeholder:text-slate-500'
-                          : 'bg-white border-slate-200 text-slate-900 placeholder:text-slate-400'
-                      }`}
-                    />
-                    <button
-                      type="submit"
-                      className="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold py-2.5 rounded-xl text-xs transition-all cursor-pointer"
-                    >
-                      Send Message
-                    </button>
-                  </form>
-                )}
+                    Open in Gmail ↗
+                  </a>
+                </div>
               </div>
             </div>
           </div>
